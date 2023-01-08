@@ -4,6 +4,7 @@ The ZD2 file contains a few sections, one of which is the `CODE` that actually r
 
 The ELF contains a number of 'sections', which we will explain below.
 ```
+$ python3 decode_effect.py -c ZNR.ZD2.code ZNR.ZD2
 $ objdump -t ZNR.ZD2.code
 
 ZNR.ZD2.code:     file format elf32-little
@@ -35,12 +36,12 @@ Each effect has a table of what parameters are used to control it, this is nomin
 0000000 l     O .const	00000150 .hidden ZNR
 ```
 
-There is a `Coe` symbol, named according to Name and Group of the effect. Purpose is unknown, possibly defines the audio characteristics of the effect (ie stereo in, stereo out).
+There is also a `Coe` symbol, named according to Name and Group of the effect. Purpose is unknown, possibly defines the audio characteristics of the effect (ie stereo in, stereo out).
 ```
 800002dc l     O .const	00000048 .hidden _Fx_DYN_ZNR_Coe
 ```
 
-Further there are sometime tables for specific paramters. The encoding is not yet know, but likely to be when parameter is not just a number (for example note lengths in semitones/beats).
+Further there are sometime tables for specific parameters. The encoding is not yet know, but likely to be when parameter is not just a number (for example note lengths in semitones/beats).
 ```
 80000448 l     O .const	0000002c .hidden ZNR_decay_rel_tbl
 800004a8 l     O .const	0000002c .hidden ZNR_sense_tbl
@@ -55,7 +56,7 @@ The 'device icon' is contained within the symbols `effectTypeImageInfo` and `pic
 80000150 l     O .const	00000130 .hidden effectTypeImageInfo
 80000280 l     O .const	0000005c .hidden picTotalDisplay_ZNR
 ```
-Width and height...
+Width and height... for the G1Four the icon is 23x30. _The pixels in ELF are rotated, presumably as that's how the LCD is memory mapped._
 ```
 00000150  17 00 00 00 1e 00 00 00  80 02 00 80 14 00 00 00  |................|
                       ^^ ^^ ^^ ^^ height
