@@ -36,6 +36,43 @@ Each effect has a table of what parameters are used to control it, this is nomin
 0000000 l     O .const	00000150 .hidden ZNR
 ```
 
+Most parameters are linear range of numbers, however some are arbitrary or a combination of numbers followed by 'note lengths'.
+
+ICEDLY3S.ZD2 : INTVL parameter: -OCT, -11->-1, -0.5, -0.25, 0, 0.25, 0.5, 1->11, OCT, OCT+5, 2-OCT (31 total). Default is 'OCT'
+```
+00000580  49 4e 54 56 4c 00 00 00  00 00 00 00 1e 00 00 00  |INTVL...........|
+                                               ^^ ^^ ^^ ^^ max 0x001e = 30
+                                   ^^ ^^ ^^ ^^ min = 0
+00000590  1c 00 00 00 00 00 00 00  00 00 00 00 74 17 00 00  |............t...|
+          ^^ ^^ ^^ ^^ default? 0x001c = 28 => "OCT"
+000005a0  00 00 00 00 60 22 00 00  00 00 00 00 00 00 00 00  |....`"..........|
+000005b0  00 00 00 00 00 00 00 00  
+```
+
+ICEDLY3S.ZD2 : Time parameter: 60-980ms, followed by some 12 different note settings. Default is 'note-dot'.
+```
+000005b0                           54 69 6d 65 00 00 00 00  |........Time....|
+000005c0  00 00 00 00 a3 03 00 00  a0 03 00 00 00 00 00 00  |................|
+                                               ^^ ^^ ^^ ^^ ??
+                                   ^^ ^^ ^^ ^^ default? 0x03a0 = 928 (+offset 60?)
+                      ^^ ^^ ^^ ^^ max 0x03a3 = 931
+          ^^ ^^ ^^ ^^ min
+000005d0  98 03 00 00 34 19 00 00  00 00 00 00 b4 22 00 00  |....4........"..|
+                      ^^ ^^ ^^ ^^ 0x1934 = 6452?
+          ^^ ^^ ^^ ^^ 0x0398 = 920, why? End of 'part-1'?
+000005e0  00 00 00 00 00 00 00 00  28 00 00 00 00 00 00 00  |........(.......|
+```
+
+```
+000005f0  46 2e 42 00 00 00 00 00  00 00 00 00 64 00 00 00  |F.B.........d...|
+                                               ^^ ^^ ^^ ^^ max 0x64 = 100
+                                   ^^ ^^ ^^ ^^
+00000600  2e 00 00 00 00 00 00 00  00 00 00 00 10 1c 00 00  |................|
+          ^^ ^^ ^^ ^^ default 0x2e = 46
+00000610  00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00  |................|
+00000620  00 00 00 00 00 00 00 00                           |........Mix.....|
+```
+
 There is also a `Coe` symbol, named according to Name and Group of the effect. Purpose is unknown, possibly defines the audio characteristics of the effect (ie stereo in, stereo out).
 ```
 800002dc l     O .const	00000048 .hidden _Fx_DYN_ZNR_Coe
