@@ -35,7 +35,7 @@ Each effect has a table of what parameters are used to control it, this is nomin
 0000000 l     O .const	00000150 .hidden ZNR
 ```
 
-The is a `Coe` symbol, named according to Name and Group of the effect. Purpose is unknown, possibly defines the audio characteristics of the effect (ie stereo in, stereo out).
+There is a `Coe` symbol, named according to Name and Group of the effect. Purpose is unknown, possibly defines the audio characteristics of the effect (ie stereo in, stereo out).
 ```
 800002dc l     O .const	00000048 .hidden _Fx_DYN_ZNR_Coe
 ```
@@ -50,10 +50,18 @@ Further there are sometime tables for specific paramters. The encoding is not ye
 
 ## Effect Images
 
-The 'icon' image is contained within the symbols `effectTypeImageInfo` and `picTotalDisplay_ZNR`, the former defines it's size (and presumably other parameters) and the later stores the pixel data. The later is nominally named as per effect, and may have a leading `_` underscore.
+The 'device icon' is contained within the symbols `effectTypeImageInfo` and `picTotalDisplay_ZNR`, the former defines it's size (and presumably other parameters) and the later stores the pixel data. The later is nominally named as per effect, and may have a leading `_` underscore.
 ```
 80000150 l     O .const	00000130 .hidden effectTypeImageInfo
 80000280 l     O .const	0000005c .hidden picTotalDisplay_ZNR
+```
+Width and height...
+```
+00000150  17 00 00 00 1e 00 00 00  80 02 00 80 14 00 00 00  |................|
+                      ^^ ^^ ^^ ^^ height
+          ^^ ^^ ^^ ^^ width
+00000160  0a 00 00 00 d8 04 00 80  18 00 00 00 16 00 00 00  |................|
+00000170  28 03 00 80 00 00 00 00  00 00 00 00 00 00 00 00  |(...............|
 ```
 
 There are sometime smaller image sections, for containing the icons used for each/some parameters (ie within the effect's controls).
@@ -62,3 +70,9 @@ There are sometime smaller image sections, for containing the icons used for eac
 800003a8 l     O .const	00000036 .hidden _PrmPic_Depth
 800003e0 l     O .const	00000036 .hidden _PrmPic_THRSH
 ```
+
+We have implement a crude tool for extracting the 'device icon'.
+```
+$ bash extract_device_icon.sh ZNR.ZD2
+```
+![icon](https://user-images.githubusercontent.com/236907/211217858-8cf9e7dc-122f-45e6-a4de-cbf892597390.png)
