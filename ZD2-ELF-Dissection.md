@@ -101,8 +101,9 @@ Width and height... for the G1Four the icon is 23x30. _The pixels in ELF are rot
 00000160  0a 00 00 00 d8 04 00 80  18 00 00 00 16 00 00 00  |................|
 00000170  28 03 00 80 00 00 00 00  00 00 00 00 00 00 00 00  |(...............|
 ```
+Note: The R20 ZD2's have coloured icons, so perhaps there is a byte to define format
 
-There are sometime smaller image sections, for containing the icons used for each/some parameters (ie within the effect's controls).
+There are sometimes smaller image sections, for containing the icons used for each/some parameters (ie within the effect's controls). _Guessing that these are 2 stripes, and therefore 28 (0x1C) pixels wide._
 ```
 80000370 l     O .const	00000038 .hidden _PrmPic_DETCT
 800003a8 l     O .const	00000036 .hidden _PrmPic_Depth
