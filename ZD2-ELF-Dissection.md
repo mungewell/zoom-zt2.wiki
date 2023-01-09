@@ -53,13 +53,13 @@ ICEDLY3S.ZD2 : Time parameter: 60-980ms, followed by some 12 different note sett
 ```
 000005b0                           54 69 6d 65 00 00 00 00  |........Time....|
 000005c0  00 00 00 00 a3 03 00 00  a0 03 00 00 00 00 00 00  |................|
-                                               ^^ ^^ ^^ ^^ ??
+                                               ^^ ^^ ^^ ^^ table control?
                                    ^^ ^^ ^^ ^^ default? 0x03a0 = 928 (+offset 60?)
                       ^^ ^^ ^^ ^^ max 0x03a3 = 931
           ^^ ^^ ^^ ^^ min
 000005d0  98 03 00 00 34 19 00 00  00 00 00 00 b4 22 00 00  |....4........"..|
                       ^^ ^^ ^^ ^^ 0x1934 = 6452?
-          ^^ ^^ ^^ ^^ 0x0398 = 920, why? End of 'part-1'?
+          ^^ ^^ ^^ ^^ 0x0398 = 920, End of table 'part-1'?
 000005e0  00 00 00 00 00 00 00 00  28 00 00 00 00 00 00 00  |........(.......|
 ```
 
@@ -68,6 +68,7 @@ ICEDLY3S.ZD2 : Time parameter: 60-980ms, followed by some 12 different note sett
                                                ^^ ^^ ^^ ^^ max 0x64 = 100
                                    ^^ ^^ ^^ ^^
 00000600  2e 00 00 00 00 00 00 00  00 00 00 00 10 1c 00 00  |................|
+                      ^^ ^^ ^^ ^^  ^^ ^^ ^^ ^^ All 0's no table?
           ^^ ^^ ^^ ^^ default 0x2e = 46
 00000610  00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00  |................|
 00000620  00 00 00 00 00 00 00 00                           |........Mix.....|
@@ -101,7 +102,6 @@ Width and height... for the G1Four the icon is 23x30. _The pixels in ELF are rot
 00000160  0a 00 00 00 d8 04 00 80  18 00 00 00 16 00 00 00  |................|
 00000170  28 03 00 80 00 00 00 00  00 00 00 00 00 00 00 00  |(...............|
 ```
-Note: The R20 ZD2's have coloured icons, so perhaps there is a byte to define format
 
 There are sometimes smaller image sections, for containing the icons used for each/some parameters (ie within the effect's controls). _Guessing that these are 2 stripes, and therefore 28 (0x1C) pixels wide._
 ```
