@@ -31,20 +31,21 @@ The `.const` section contains 'constant' values, data that will be used by the e
 
 ## Effect parameter table
 
-Each effect has a table of what parameters are used to control it, this is nominally the same name as the effect and located at the start of the `.const` section (although that is not true for every effect).
+Each effect has a table of what parameters are used to control it, this is nominally the same name as the effect and located at the start of the `.const` section (although that is not true for every effect). 
+
 ```
 0000000 l     O .const	00000150 .hidden ZNR
 ```
 
-Most parameters are linear range of numbers, however some are arbitrary or a combination of numbers followed by 'note lengths'.
+Most parameters are linear range of numbers, however some are arbitrary or a combination of numbers followed by 'note lengths'. The parameters in this table are 'raw' values, they are not corrected with an offset for minimal value.
 
 ICEDLY3S.ZD2 : INTVL parameter: -OCT, -11->-1, -0.5, -0.25, 0, 0.25, 0.5, 1->11, OCT, OCT+5, 2-OCT (31 total). Default is 'OCT'
 ```
 00000580  49 4e 54 56 4c 00 00 00  00 00 00 00 1e 00 00 00  |INTVL...........|
-                                               ^^ ^^ ^^ ^^ max 0x001e = 30
-                                   ^^ ^^ ^^ ^^ min = 0
+                                               ^^ ^^ ^^ ^^ 'raw' max 0x001e = 30
+                                   ^^ ^^ ^^ ^^ 'raw' min = 0
 00000590  1c 00 00 00 00 00 00 00  00 00 00 00 74 17 00 00  |............t...|
-          ^^ ^^ ^^ ^^ default? 0x001c = 28 => "OCT"
+          ^^ ^^ ^^ ^^ 'raw' default 0x001c = 28 => "OCT"
 000005a0  00 00 00 00 60 22 00 00  00 00 00 00 00 00 00 00  |....`"..........|
 000005b0  00 00 00 00 00 00 00 00  
 ```
@@ -53,24 +54,24 @@ ICEDLY3S.ZD2 : Time parameter: 60-980ms, followed by some 12 different note sett
 ```
 000005b0                           54 69 6d 65 00 00 00 00  |........Time....|
 000005c0  00 00 00 00 a3 03 00 00  a0 03 00 00 00 00 00 00  |................|
-                                               ^^ ^^ ^^ ^^ table control?
-                                   ^^ ^^ ^^ ^^ default? 0x03a0 = 928 (+offset 60?)
-                      ^^ ^^ ^^ ^^ max 0x03a3 = 931
-          ^^ ^^ ^^ ^^ min
+                                               ^^ ^^ ^^ ^^ correction table?
+                                   ^^ ^^ ^^ ^^ 'raw' default 0x03a0 = 928 (offset +60?)
+                      ^^ ^^ ^^ ^^ 'raw' max 0x03a3 = 931
+          ^^ ^^ ^^ ^^ 'raw' min
 000005d0  98 03 00 00 34 19 00 00  00 00 00 00 b4 22 00 00  |....4........"..|
                       ^^ ^^ ^^ ^^ 0x1934 = 6452?
-          ^^ ^^ ^^ ^^ 0x0398 = 920, End of 'part-1'?
+          ^^ ^^ ^^ ^^ 0x0398 = 920, reference to correction table?
 000005e0  00 00 00 00 00 00 00 00  28 00 00 00 00 00 00 00  |........(.......|
 ```
 
 ICEDLY3S.ZD2 : FB parameter: simply 0-100...
 ```
 000005f0  46 2e 42 00 00 00 00 00  00 00 00 00 64 00 00 00  |F.B.........d...|
-                                               ^^ ^^ ^^ ^^ max 0x64 = 100
-                                   ^^ ^^ ^^ ^^
+                                               ^^ ^^ ^^ ^^ 'raw' max 0x64 = 100
+                                   ^^ ^^ ^^ ^^ 'raw' min 0
 00000600  2e 00 00 00 00 00 00 00  00 00 00 00 10 1c 00 00  |................|
-                      ^^ ^^ ^^ ^^  ^^ ^^ ^^ ^^ All 0's no table?
-          ^^ ^^ ^^ ^^ default 0x2e = 46
+                      ^^ ^^ ^^ ^^  ^^ ^^ ^^ ^^ All 0's => no correction table?
+          ^^ ^^ ^^ ^^ raw default 0x2e = 46
 00000610  00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00  |................|
 00000620  00 00 00 00 00 00 00 00                           |........Mix.....|
 ```
